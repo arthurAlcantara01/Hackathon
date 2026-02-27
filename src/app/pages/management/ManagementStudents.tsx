@@ -148,66 +148,7 @@ export function ManagementStudents() {
             <h1 className="text-3xl font-bold text-gray-900">Alunos</h1>
             <p className="text-gray-600 mt-1">Gerencie e visualize informações dos alunos</p>
           </div>
-          <Dialog open={isNewDialogOpen} onOpenChange={setIsNewDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="w-4 h-4 mr-2" />
-                Novo Aluno
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Criar Novo Aluno</DialogTitle>
-                <DialogDescription>Preencha os dados básicos para cadastrar um aluno</DialogDescription>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium text-gray-600">Nome</label>
-                  <Input
-                    value={newStudent.name || ''}
-                    onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-gray-600">Email</label>
-                  <Input
-                    type="email"
-                    value={newStudent.email || ''}
-                    onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-medium text-gray-600">Curso</label>
-                    <Input
-                      value={newStudent.course || ''}
-                      onChange={(e) => setNewStudent({ ...newStudent, course: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-gray-600">Período</label>
-                    <Input
-                      type="number"
-                      min={1}
-                      value={newStudent.semester || ''}
-                      onChange={(e) => setNewStudent({ ...newStudent, semester: parseInt(e.target.value) })}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-gray-600">Data de Matrícula</label>
-                  <Input
-                    type="date"
-                    value={newStudent.enrollmentDate || ''}
-                    onChange={(e) => setNewStudent({ ...newStudent, enrollmentDate: e.target.value })}
-                  />
-                </div>
-                <Button onClick={handleCreateStudent} className="w-full">
-                  Cadastrar
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+      
         </div>
 
         {/* Filters */}
